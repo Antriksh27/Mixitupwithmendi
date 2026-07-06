@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors - Mix It Up With Mendi Palette */
+  --color-mendi-cream: #FFF8F0;
+  --color-mendi-amber: #D9822B;
+  --color-mendi-lime: #C7F464;
+  --color-mendi-coral: #FF5D73;
+  --color-mendi-turquoise: #2FC6C4;
+  --color-mendi-dark: #222222;
+
+  /* Typography */
+  --font-bebas: var(--font-bebas-neue);
+  --font-sans: var(--font-manrope);
+  --font-caveat: var(--font-caveat);
+
+  /* Generous border radii */
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  
+  /* Animations */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite;
+  --animate-wobble: wobble 3s ease-in-out infinite;
+  --animate-spin-slow: spin 20s linear infinite;
+  --animate-bounce-gentle: bounce-gentle 2s infinite;
+}
+
+:root {
+  --background: var(--color-mendi-cream);
+  --foreground: var(--color-mendi-dark);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+  overflow-x: hidden; /* Prevent horizontal scroll from floating elements */
+  /* Add subtle grain/texture base */
+}
+
+/* Custom Keyframes */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+}
+
+@keyframes wobble {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg);
+  }
+  75% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(-5%);
+    animation-timing-function: cubic-bezier(0.8,0,1,1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0,0,0.2,1);
+  }
+}
+
+/* Utilities for Human Imperfection */
+.rotate-human-1 { transform: rotate(1deg); }
+.rotate-human-2 { transform: rotate(2deg); }
+.rotate-human-3 { transform: rotate(3deg); }
+.rotate-human-minus-1 { transform: rotate(-1deg); }
+.rotate-human-minus-2 { transform: rotate(-2deg); }
+.rotate-human-minus-3 { transform: rotate(-3deg); }
+
+/* Global noise overlay */
+.texture-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  mix-blend-mode: multiply;
+  opacity: 0.15;
+  /* We will generate or use a simple SVG data URI for noise */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
