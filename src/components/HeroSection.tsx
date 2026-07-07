@@ -96,7 +96,7 @@ export function HeroSection() {
         {/* Text Content Block */}
         <div ref={textContentRef} className="w-full lg:w-[45%] flex flex-col justify-center relative z-20 pointer-events-auto mt-8 lg:mt-0">
           
-          <StickyNote color="yellow" className="absolute -top-1 sm:-top-6 md:-top-12 left-4 md:left-8 rotate-human-minus-3 z-30 shadow-2xl">
+          <StickyNote color="yellow" className="absolute top-4 sm:top-0 md:-top-4 left-10 sm:left-16 md:left-24 lg:left-32 rotate-human-minus-3 z-30 shadow-2xl">
             Welcome to my bar 😊
           </StickyNote>
 

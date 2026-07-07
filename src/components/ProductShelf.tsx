@@ -39,7 +39,7 @@ export function ProductShelf() {
             </div>
           </div>
           
-          <div className="absolute top-32 -right-10 md:-right-16 -z-10 pointer-events-none md:pointer-events-auto">
+          <div className="absolute top-10 -right-24 md:-right-32 -z-10 pointer-events-none md:pointer-events-auto">
             <div 
               onClick={() => setActiveVideo("ETu_1e6dAyQ")}
               className="w-[200px] md:w-[250px] aspect-[9/16] rounded-[var(--radius-xl)] shadow-[10px_20px_40px_rgba(0,0,0,0.4)] overflow-hidden cursor-pointer border-[8px] border-white -rotate-6 hover:scale-105 hover:-rotate-3 transition-transform relative group bg-black"

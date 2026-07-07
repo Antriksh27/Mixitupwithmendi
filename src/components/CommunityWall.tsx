@@ -20,7 +20,7 @@ export function CommunityWall() {
   return (
     <SectionWrapper mood="coral" className="py-40 relative">
       <div className="text-center mb-32 relative z-10">
-        <StickyNote color="blue" className="absolute top-0 right-10 md:right-1/4 rotate-12 z-20 shadow-2xl">
+        <StickyNote color="blue" className="absolute -top-8 right-10 md:right-1/4 rotate-12 z-20 shadow-2xl">
           You guys are crazy!
         </StickyNote>
         <AnimatedHeadline text="THE WALL OF FAME" className="text-5xl sm:text-[5rem] md:text-[8rem] justify-center text-[var(--color-mendi-cream)] drop-shadow-[4px_6px_0_rgba(0,0,0,0.2)]" />
